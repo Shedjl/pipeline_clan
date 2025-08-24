@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pipeline Clan</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Fira Code', monospace;
+    }
+
+    body {
+      background: #0a0a0a;
+      color: #d1f7d6;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    header {
+      height: 100vh;
+      background: url('assets/hero.jpg') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background-blend-mode: multiply;
+      background-color: rgba(0,0,0,0.8);
+      padding: 0 20px;
+    }
+
+    header h1 {
+      font-size: 4rem;
+      background: linear-gradient(270deg, #00ff88, #ff00ff, #00ffff, #ff0000, #00ff88);
+      background-size: 1000% 1000%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: neonGradient 10s ease infinite, neonShadow 10s ease infinite;
+      margin-bottom: 1rem;
+    }
+
+    @keyframes neonGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes neonShadow {
+      0%, 100% { text-shadow: 0 0 5px #00ff88, 0 0 10px #00ff88, 0 0 20px #00ff88; }
+      25% { text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff, 0 0 20px #ff00ff; }
+      50% { text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff, 0 0 20px #00ffff; }
+      75% { text-shadow: 0 0 5px #ff0000, 0 0 10px #ff0000, 0 0 20px #ff0000; }
+    }
+
+    header p {
+      font-size: 1.2rem;
+      color: #ccc;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: 2px solid #00ff88;
+      background: transparent;
+      color: #00ff88;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-radius: 8px;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: #00ff88;
+      color: #0a0a0a;
+      box-shadow: 0 0 20px #00ff88;
+    }
+
+    .header-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    @media(min-width: 600px) {
+      .header-buttons {
+        flex-direction: row;
+      }
+    }
+
+    section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: #00ff88;
+      text-shadow: 0 0 10px #00ff88;
+    }
+
+    .team {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .member {
+      background: #111;
+      padding: 20px;
+      border-radius: 12px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      min-height: 120px;
+    }
+
+    .member:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 25px #00ff88;
+    }
+
+    .member h3 {
+      color: #00ff88;
+      margin-bottom: 5px;
+    }
+
+    .role {
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+
+    #news-section {
+      display: none; /* скрыто по умолчанию */
+      margin-top: 40px;
+      background: #111;
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      border-top: 1px solid #222;
+      font-size: 0.9rem;
+      color: #666;
+      background: #0a0a0a;
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pipeline</h1>
+    <p>Добро пожаловать на сайт клана Pipeline. Следите за новостями и развитием сообщества!</p>
+    <div class="header-buttons">
+      <a href="https://discord.gg/9Gp4ZrumSs" target="_blank" class="btn">Присоединиться к Discord</a>
+      <button class="btn" onclick="showNews()">Новости</button>
+    </div>
+  </header>
+
+  <section>
+    <h2>Команда Pipeline</h2>
+    <p>Лидеры и организаторы, которые направляют наш клан вперёд.</p>
+    <div class="team">
+      <div class="member">
+        <h3>mgcode</h3>
+        <p class="role">Лидер клана</p>
+      </div>
+      <div class="member">
+        <h3>vixip</h3>
+        <p class="role">Заместитель лидера</p>
+      </div>
+      <div class="member">
+        <h3>Mafry_D</h3>
+        <p class="role">Заместитель лидера</p>
+      </div>
+      <div class="member">
+        <h3>Kinlayz</h3>
+        <p class="role">Заместитель лидера</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Руководящий состав</h2>
+    <p>Пока нет людей на должностях! В скором времени будут!</p>
+  </section>
+
+  <section id="news-section">
+    <h2>Новости клана</h2>
+    <p>Здесь будут новости о клане, о его жизни и разработке нейросети!</p>
+  </section>
+
+  <footer>
+    <p>© 2025 Pipeline Clan. Все права защищены.</p>
+  </footer>
+
+  <script>
+    function showNews() {
+      document.getElementById('news-section').style.display = 'block';
+      // Прокрутка к новостям
+      document.getElementById('news-section').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
